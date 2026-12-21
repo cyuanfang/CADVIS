@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CADVIS — Academic Network Analysis of the CAD Field (1996–2022)</title>
+  <meta name="description" content="Interactive bibliometric visualization system for CAD and CAADRIA academic research (1996–2022): co-author networks, paper networks, keyword co-occurrence, word clouds, and longitudinal author trends.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ccircle cx='10' cy='22' r='3.5' fill='%23fff'/%3E%3Ccircle cx='22' cy='10' r='3.5' fill='%23fff'/%3E%3Ccircle cx='22' cy='22' r='2.5' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='10' cy='10' r='2.5' fill='%23fff' opacity='.6'/%3E%3Cpath d='M12.5 19.5L19.5 12.5M12.5 10H19.5M10 12.5V19M22 13V19.5' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" id="brand-link" aria-label="CADVIS Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="6" cy="18" r="3" fill="currentColor"/>
+            <circle cx="18" cy="6" r="3" fill="currentColor"/>
+            <circle cx="18" cy="18" r="2.2" fill="currentColor" opacity="0.55"/>
+            <circle cx="6" cy="6" r="2.2" fill="currentColor" opacity="0.55"/>
+            <path d="M8.2 15.8L15.8 8.2M8.2 6H15.8M6 8.2V15M18 8.8V15.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">CADVIS</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-tab" data-view="home" id="nav-home" type="button">Overview</button>
+        <button class="nav-tab" data-view="domains" id="nav-domains" type="button">Domain Analysis</button>
+        <button class="nav-tab" data-view="network" id="nav-network" type="button">Network Explorer</button>
+        <button class="nav-tab" data-view="wordcloud" id="nav-wordcloud" type="button">Keyword Cloud</button>
+        <button class="nav-tab" data-view="trends" id="nav-trends" type="button">Author Trends</button>
+      </nav>
+
+      <div class="header-meta">
+        <span class="meta-range">CAADRIA / CumInCAD · 1996–2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+    <!-- View: Overview / Landing -->
+    <section class="view-section" id="view-home" data-view-panel="home" hidden></section>
+
+    <!-- View: Domain Category & Researcher Analysis (2023–2026 Auto Pipeline) -->
+    <section class="view-section view-workspace" id="view-domains" data-view-panel="domains" hidden></section>
+
+    <!-- View: Network Explorer (Author / Paper / Keyword) -->
+    <section class="view-section view-workspace" id="view-network" data-view-panel="network" hidden></section>
+
+    <!-- View: Keyword Word Cloud -->
+    <section class="view-section view-workspace" id="view-wordcloud" data-view-panel="wordcloud" hidden></section>
+
+    <!-- View: Longitudinal Author Trends -->
+    <section class="view-section view-workspace" id="view-trends" data-view-panel="trends" hidden></section>
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./assets/vendor/d3.min.js"></script>
+  <script src="./assets/vendor/d3.layout.cloud.js"></script>
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>

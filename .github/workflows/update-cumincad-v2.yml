@@ -1,0 +1,58 @@
+# Copy this file to .github/workflows/update-cumincad-v2.yml to enable automated scheduled updates.
+name: Update CADVIS v2 (Multi-Conference Crossref + OpenAlex Pipeline)
+
+on:
+  schedule:
+    # Run quarterly on the 1st of Jan, Apr, Jul, Oct at 02:00 UTC
+    - cron: '0 2 1 1,4,7,10 *'
+  workflow_dispatch:
+    inputs:
+      conferences:
+        description: 'Comma-separated CumInCAD conferences'
+        required: true
+        default: 'caadria,ecaade,acadia,sigradi'
+      from_year:
+        description: 'Start year'
+        required: true
+        default: '2023'
+      to_year:
+        description: 'End year'
+        required: true
+        default: '2026'
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run CADVIS v2 incremental pipeline (Crossref + OpenAlex, stdlib only)
+        env:
+          # Optional: add OPENALEX_API_KEY in repo Secrets to use 50-DOI batch mode
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          python3 v2/pipeline/run_pipeline.py \
+            --conferences "${{ inputs.conferences || 'caadria,ecaade,acadia,sigradi' }}" \
+            --from-year "${{ inputs.from_year || '2023' }}" \
+            --to-year "${{ inputs.to_year || '2026' }}"
+
+      - name: Commit updated v2/data artifacts if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v2/data
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(v2): update multi-conference CumInCAD + OpenAlex data"
+            git push
+          else
+            echo "No data changes detected."
+          fi
